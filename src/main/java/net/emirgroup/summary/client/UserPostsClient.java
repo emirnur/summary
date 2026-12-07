@@ -8,6 +8,10 @@ import org.springframework.web.client.RestClient;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * RestClient-based implementation of {@link UserPostsGateway} that retrieves user
+ * details and user posts from upstream HTTP services.
+ */
 @RequiredArgsConstructor
 public class UserPostsClient  implements UserPostsGateway {
 

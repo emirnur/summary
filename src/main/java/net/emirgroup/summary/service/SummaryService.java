@@ -18,6 +18,9 @@ import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Service responsible for building aggregated user summaries from user and post data.
+ */
 @Slf4j
 @Service
 public class SummaryService {
@@ -33,6 +36,14 @@ public class SummaryService {
         this.postsDeadline = postsDeadline;
     }
 
+    /**
+     * Retrieves an aggregated summary for the user identified by the given id.
+     *
+     * @param id the identifier of the user whose summary is to be retrieved
+     * @return the summary containing the user details, available posts, and posts availability status
+     * @throws ResponseStatusException if the user is not found, the user service is unavailable, or
+     *                                 the user response is invalid
+     */
     public Summary getSummary(long id) {
         CompletableFuture<User> userFuture = CompletableFuture.supplyAsync(() -> gateway.getUser(id), executor);
         CompletableFuture<PostsResult> postsFuture = CompletableFuture.supplyAsync(
@@ -60,8 +71,10 @@ public class SummaryService {
         return new Summary(user, posts.posts(), posts.available());
     }
 
-    private record PostsResult(List<Post> posts, boolean available) {
-
+    private record PostsResult(
+            List<Post> posts,
+            boolean available
+    ) {
         static PostsResult unavailable() {
             return new PostsResult(List.of(), false);
         }

@@ -13,14 +13,32 @@ import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * Spring configuration for summary aggregation infrastructure.
+ */
 @Configuration
 public class SummaryConfiguration {
 
+    /**
+     * Creates an executor service for running summary-related tasks using a new virtual thread for each submitted task.
+     *
+     * @return an executor service backed by virtual threads
+     */
     @Bean(destroyMethod = "close")
     ExecutorService summaryExecutor() {
         return Executors.newVirtualThreadPerTaskExecutor();
     }
 
+    /**
+     * Creates a gateway for retrieving users and their posts from the configured upstream service.
+     *
+     * @param builder the RestClient builder used to create clients for upstream requests
+     * @param baseUrl the base URL of the upstream service
+     * @param connectTimeout the connection timeout used by both upstream clients
+     * @param usersReadTimeout the read timeout used when retrieving user data
+     * @param postsReadTimeout the read timeout used when retrieving post data
+     * @return a user posts gateway backed by separate clients for users and posts
+     */
     @Bean
     UserPostsGateway userPostsGateway(Builder builder,
                                       @Value("${summary.upstream-base-url}") String baseUrl,
