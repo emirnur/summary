@@ -4,6 +4,7 @@ import net.emirgroup.summary.client.UserPostsClient;
 import net.emirgroup.summary.client.UserPostsGateway;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClient.Builder;
@@ -12,6 +13,7 @@ import java.time.Duration;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+@Configuration
 public class SummaryConfiguration {
 
     @Bean(destroyMethod = "close")
